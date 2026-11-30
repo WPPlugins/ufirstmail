@@ -1,0 +1,230 @@
+/* UfirstMail: admin screens. Loaded only on this plugin's pages. */
+.ufmail-admin {
+	--ufmail-navy: #0a1128;
+	--ufmail-navy2: #141f45;
+	--ufmail-brand: #ff6b1a;
+	--ufmail-brand-d: #e85d0f;
+	--ufmail-ink: #0f172a;
+	--ufmail-muted: #64748b;
+	--ufmail-line: #e5e8ef;
+	--ufmail-soft: #f4f6fb;
+	--ufmail-green: #16a34a;
+	--ufmail-red: #dc2626;
+	--ufmail-blue: #3b82f6;
+	--ufmail-r: 14px;
+	--ufmail-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 4px 14px rgba(15, 23, 42, 0.04);
+	background: var(--ufmail-soft);
+}
+.ufmail-admin #wpcontent { background: var(--ufmail-soft); padding-left: 0; }
+.ufmail-admin #wpbody-content { padding-bottom: 60px; }
+.ufmail-admin .notice, .ufmail-admin .update-nag { margin-left: 24px; margin-right: 24px; }
+.ufmail-admin .wrap { margin: 0; padding: 0; }
+.ufmail-wrap-in { padding: 22px 28px 0; max-width: 1320px; }
+
+/* ------------------------------------------------------------ header */
+.ufmail-head { background: linear-gradient(120deg, var(--ufmail-navy) 0%, var(--ufmail-navy2) 60%, #1d2b5e 100%); color: #fff; position: relative; overflow: hidden; }
+.ufmail-head::after { content: ""; position: absolute; right: -80px; top: -120px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 107, 26, 0.35), rgba(255, 107, 26, 0) 70%); pointer-events: none; }
+.ufmail-head__top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 28px 18px; position: relative; z-index: 1; flex-wrap: wrap; }
+.ufmail-head__brand { display: flex; align-items: center; gap: 16px; }
+.ufmail-head__brand svg { flex: none; filter: drop-shadow(0 6px 14px rgba(255, 107, 26, 0.45)); }
+.ufmail-eyebrow { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ufmail-brand); margin-bottom: 2px; }
+.ufmail-head h1 { color: #fff; font-size: 26px; line-height: 1.15; font-weight: 800; margin: 0; padding: 0; letter-spacing: -0.01em; }
+.ufmail-head p { margin: 4px 0 0; color: #b6c0dc; font-size: 13.5px; max-width: 64ch; }
+.ufmail-head__actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.ufmail-tabs { display: flex; gap: 2px; padding: 0 22px; position: relative; z-index: 1; overflow-x: auto; scrollbar-width: thin; }
+.ufmail-tabs a { padding: 12px 15px; color: #b6c0dc; text-decoration: none; font-weight: 600; font-size: 13.5px; border-bottom: 3px solid transparent; white-space: nowrap; border-radius: 8px 8px 0 0; transition: color 0.15s, background 0.15s; }
+.ufmail-tabs a:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+.ufmail-tabs a.is-active { color: #fff; border-bottom-color: var(--ufmail-brand); background: rgba(255, 255, 255, 0.08); }
+.ufmail-tabs a:focus-visible { outline: 2px solid var(--ufmail-brand); outline-offset: -2px; box-shadow: none; }
+
+/* ----------------------------------------------------------- buttons */
+.ufmail-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--ufmail-line); background: #fff; color: var(--ufmail-ink); font-size: 13px; font-weight: 700; line-height: 1; text-decoration: none; cursor: pointer; transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s; box-shadow: none; }
+.ufmail-btn:hover { border-color: #c9d0de; box-shadow: var(--ufmail-shadow); transform: translateY(-1px); color: var(--ufmail-ink); }
+.ufmail-btn:focus-visible { outline: 2px solid var(--ufmail-brand); outline-offset: 2px; }
+.ufmail-btn--primary { background: linear-gradient(135deg, var(--ufmail-brand), var(--ufmail-brand-d)); border-color: transparent; color: #fff; }
+.ufmail-btn--primary:hover { color: #fff; border-color: transparent; box-shadow: 0 6px 16px rgba(255, 107, 26, 0.35); }
+.ufmail-btn--ghost { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.22); color: #fff; }
+.ufmail-btn--ghost:hover { background: rgba(255, 255, 255, 0.16); color: #fff; border-color: rgba(255, 255, 255, 0.35); }
+.ufmail-btn--danger { color: var(--ufmail-red); }
+.ufmail-btn--danger:hover { background: #fef2f2; border-color: #fecaca; color: var(--ufmail-red); }
+.ufmail-btn--small { min-height: 30px; padding: 0 12px; font-size: 12.5px; }
+.ufmail-btn[disabled] { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+/* ------------------------------------------------------------- pills */
+.ufmail-pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; background: #eef1f6; color: #475569; font-size: 11.5px; font-weight: 700; line-height: 1.5; white-space: nowrap; margin: 0 4px 3px 0; }
+.ufmail-pill--ok { background: #e1f6e8; color: #15803d; }
+.ufmail-pill--warn { background: #fff3d6; color: #a15c00; }
+.ufmail-pill--bad { background: #fde8e8; color: #b42318; }
+.ufmail-pill--info { background: #e5efff; color: #1d4ed8; }
+.ufmail-pill--live { background: #ffe9db; color: #c2410c; }
+.ufmail-pill--muted { background: #eef1f6; color: #64748b; }
+.ufmail-pill--tag { background: #f1e8ff; color: #7c3aed; }
+.ufmail-pill--list { background: #dff7f3; color: #0f766e; }
+
+/* ------------------------------------------------------------- cards */
+.ufmail-card { background: #fff; border: 1px solid var(--ufmail-line); border-radius: var(--ufmail-r); box-shadow: var(--ufmail-shadow); padding: 20px 22px; margin-bottom: 18px; }
+.ufmail-card--flush { padding: 0; overflow: hidden; }
+.ufmail-card__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.ufmail-card--flush .ufmail-card__head { padding: 16px 22px; margin: 0; border-bottom: 1px solid var(--ufmail-line); }
+.ufmail-card__head h2 { margin: 0; padding: 0; font-size: 15px; font-weight: 800; color: var(--ufmail-ink); }
+.ufmail-card__head a { font-size: 12.5px; font-weight: 700; color: var(--ufmail-brand-d); text-decoration: none; }
+.ufmail-card__head a:hover { text-decoration: underline; }
+.ufmail-muted { color: var(--ufmail-muted); font-size: 12.5px; }
+.ufmail-lede { margin: 0 0 18px; color: var(--ufmail-muted); font-size: 13.5px; max-width: 80ch; }
+.ufmail-grid { display: grid; gap: 18px; }
+.ufmail-grid--2 { grid-template-columns: 1fr 1fr; }
+.ufmail-grid--main { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: start; }
+.ufmail-grid--side { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
+.ufmail-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; margin-bottom: 18px; }
+.ufmail-tile { position: relative; background: #fff; border: 1px solid var(--ufmail-line); border-radius: var(--ufmail-r); box-shadow: var(--ufmail-shadow); padding: 18px 20px 16px 22px; text-decoration: none; color: var(--ufmail-muted); display: flex; flex-direction: column; gap: 2px; overflow: hidden; transition: transform 0.15s, box-shadow 0.15s; }
+a.ufmail-tile:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1); color: var(--ufmail-muted); }
+.ufmail-tile__bar { position: absolute; left: 0; top: 0; bottom: 0; width: 5px; }
+.ufmail-tile strong { font-size: 30px; line-height: 1.1; font-weight: 800; color: var(--ufmail-ink); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.ufmail-tile__label { font-size: 13px; font-weight: 700; }
+.ufmail-tile small { font-size: 12px; color: #8a94a8; }
+
+/* ----------------------------------------------------------- alerts */
+.ufmail-alert { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 16px; margin-bottom: 16px; border-radius: 12px; background: #e5efff; color: #1e3a8a; font-size: 13.5px; font-weight: 600; }
+.ufmail-alert--error { background: #fde8e8; color: #991b1b; }
+.ufmail-alert--warn { background: #fff3d6; color: #854d0e; }
+.ufmail-alert__x { font-size: 12px; color: inherit; opacity: 0.8; }
+.ufmail-toast { display: flex; align-items: center; gap: 10px; background: #e1f6e8; border: 1px solid #b7e6c7; color: #14532d; padding: 11px 16px; border-radius: 12px; font-weight: 700; margin-bottom: 16px; }
+.ufmail-toast::before { content: "\2713"; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--ufmail-green); color: #fff; font-size: 13px; flex: none; }
+.ufmail-checks { list-style: none; margin: 0; padding: 0; }
+.ufmail-checks li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; font-size: 13.5px; border-top: 1px solid var(--ufmail-line); }
+.ufmail-checks li:first-child { border-top: 0; }
+.ufmail-checks .dot { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #fff; margin-top: 1px; }
+.ufmail-checks .ok .dot { background: var(--ufmail-green); }
+.ufmail-checks .warn .dot { background: #f59e0b; }
+.ufmail-checks .bad .dot { background: var(--ufmail-red); }
+.ufmail-checks small { display: block; color: var(--ufmail-muted); font-size: 12px; }
+
+/* ------------------------------------------------------------ forms */
+.ufmail-field { display: block; margin: 0 0 16px; }
+.ufmail-field > span.l { display: block; font-size: 12.5px; font-weight: 700; color: #334155; margin-bottom: 6px; }
+.ufmail-field input[type="text"], .ufmail-field input[type="email"], .ufmail-field input[type="number"], .ufmail-field input[type="url"], .ufmail-field input[type="password"], .ufmail-field input[type="datetime-local"], .ufmail-field input[type="color"], .ufmail-field select, .ufmail-field textarea, .ufmail-input { width: 100%; max-width: 560px; min-height: 40px; padding: 8px 12px; border: 1px solid #cdd5e3; border-radius: 10px; background: #fff; font-size: 14px; box-shadow: none; box-sizing: border-box; }
+.ufmail-field input[type="color"] { width: 64px; padding: 3px; }
+.ufmail-field textarea { min-height: 90px; font-family: inherit; line-height: 1.5; }
+.ufmail-field--wide input, .ufmail-field--wide textarea, .ufmail-field--wide select { max-width: none; }
+.ufmail-field input:focus, .ufmail-field select:focus, .ufmail-field textarea:focus, .ufmail-input:focus { border-color: var(--ufmail-brand); box-shadow: 0 0 0 3px rgba(255, 107, 26, 0.18); outline: 0; }
+.ufmail-field small, .ufmail-help { display: block; margin-top: 5px; color: var(--ufmail-muted); font-size: 12px; line-height: 1.5; }
+.ufmail-row { display: flex; gap: 16px; flex-wrap: wrap; }
+.ufmail-row > .ufmail-field { flex: 1 1 220px; }
+.ufmail-switch { display: flex; align-items: flex-start; gap: 14px; cursor: pointer; margin: 0 0 14px; }
+.ufmail-switch input[type="checkbox"] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ufmail-switch__track { flex: none; width: 44px; height: 26px; border-radius: 99px; background: #cbd5e1; position: relative; transition: background 0.18s; margin-top: 1px; }
+.ufmail-switch__track i { position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); transition: transform 0.18s; }
+.ufmail-switch input:checked + .ufmail-switch__track { background: var(--ufmail-brand); }
+.ufmail-switch input:checked + .ufmail-switch__track i { transform: translateX(18px); }
+.ufmail-switch input:focus-visible + .ufmail-switch__track { outline: 2px solid var(--ufmail-brand); outline-offset: 3px; }
+.ufmail-switch__text strong { display: block; font-size: 14px; color: var(--ufmail-ink); }
+.ufmail-switch__text small { display: block; margin-top: 2px; color: var(--ufmail-muted); font-size: 12.5px; line-height: 1.5; max-width: 62ch; }
+.ufmail-checklist { display: flex; flex-wrap: wrap; gap: 8px; }
+.ufmail-chip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid var(--ufmail-line); border-radius: 999px; background: #fff; font-size: 13px; font-weight: 600; cursor: pointer; transition: border-color 0.12s, background 0.12s; }
+.ufmail-chip:hover { border-color: #c9d0de; }
+.ufmail-chip input { margin: 0; }
+.ufmail-chip:has(input:checked) { background: #fff1e6; border-color: var(--ufmail-brand); color: #9a3412; }
+.ufmail-savebar { position: sticky; bottom: 0; z-index: 5; padding: 14px 0; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; background: linear-gradient(to top, var(--ufmail-soft) 70%, rgba(244, 246, 251, 0)); }
+
+/* ----------------------------------------------------------- tables */
+.ufmail-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.ufmail-table th { text-align: left; padding: 11px 16px; background: #f8fafc; color: #475569; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid var(--ufmail-line); white-space: nowrap; }
+.ufmail-table td { padding: 13px 16px; border-bottom: 1px solid var(--ufmail-line); vertical-align: middle; }
+.ufmail-table tr:last-child td { border-bottom: 0; }
+.ufmail-table tr:hover td { background: #fcfdff; }
+.ufmail-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.ufmail-table .check { width: 36px; }
+.ufmail-table a.t { color: var(--ufmail-ink); font-weight: 700; text-decoration: none; }
+.ufmail-table a.t:hover { color: var(--ufmail-brand-d); }
+.ufmail-table .sub { display: block; color: var(--ufmail-muted); font-size: 12px; font-weight: 400; margin-top: 2px; }
+.ufmail-table .actions { white-space: nowrap; text-align: right; }
+.ufmail-filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+.ufmail-filters select, .ufmail-filters input[type="search"] { min-height: 38px; border-radius: 10px; border: 1px solid #cdd5e3; padding: 0 12px; background: #fff; }
+.ufmail-seg { display: inline-flex; background: #fff; border: 1px solid var(--ufmail-line); border-radius: 999px; padding: 3px; flex-wrap: wrap; }
+.ufmail-seg a { padding: 6px 14px; border-radius: 999px; text-decoration: none; color: #475569; font-size: 13px; font-weight: 700; }
+.ufmail-seg a b { color: #94a3b8; font-weight: 700; margin-left: 4px; }
+.ufmail-seg a.is-active { background: var(--ufmail-navy); color: #fff; }
+.ufmail-seg a.is-active b { color: #b6c0dc; }
+.ufmail-pager { display: flex; align-items: center; gap: 6px; padding: 14px 16px; border-top: 1px solid var(--ufmail-line); font-size: 13px; color: var(--ufmail-muted); flex-wrap: wrap; }
+.ufmail-pager span:first-child { margin-right: auto; }
+.ufmail-pager a, .ufmail-pager .is-disabled { padding: 5px 11px; border-radius: 8px; text-decoration: none; color: #334155; font-weight: 700; border: 1px solid transparent; }
+.ufmail-pager a:hover { background: #f1f5f9; }
+.ufmail-pager a.is-current { background: var(--ufmail-navy); color: #fff; }
+.ufmail-pager .is-disabled { color: #cbd5e1; }
+.ufmail-bulk { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--ufmail-line); background: #f8fafc; }
+.ufmail-bulk select { min-height: 34px; border-radius: 8px; border: 1px solid #cdd5e3; }
+
+/* ----------------------------------------------------------- misc */
+.ufmail-empty { text-align: center; padding: 48px 24px; }
+.ufmail-empty h3 { margin: 12px 0 6px; font-size: 17px; }
+.ufmail-empty p { margin: 0 auto 18px; max-width: 46ch; color: var(--ufmail-muted); }
+.ufmail-meter { display: inline-block; width: 100%; height: 8px; border-radius: 99px; background: #eef1f6; overflow: hidden; vertical-align: middle; }
+.ufmail-meter i { display: block; height: 100%; border-radius: 99px; }
+.ufmail-chart { width: 100%; height: auto; display: block; }
+.ufmail-chartwrap { display: flex; justify-content: flex-end; margin-bottom: 4px; }
+.ufmail-legend { display: inline-flex; gap: 14px; font-size: 12px; color: var(--ufmail-muted); font-weight: 600; }
+.ufmail-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; }
+.ufmail-progress { height: 12px; border-radius: 99px; background: #eef1f6; overflow: hidden; }
+.ufmail-progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--ufmail-brand), #ffa05c); border-radius: 99px; transition: width 0.4s ease; }
+.ufmail-facts { margin: 0; }
+.ufmail-facts div { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--ufmail-line); font-size: 13px; }
+.ufmail-facts div:last-child { border-bottom: 0; }
+.ufmail-facts dt { color: var(--ufmail-muted); font-weight: 600; }
+.ufmail-facts dd { margin: 0; font-weight: 800; color: var(--ufmail-ink); text-align: right; }
+.ufmail-code { font-family: Consolas, Monaco, monospace; background: #f1f5f9; border-radius: 8px; padding: 8px 10px; font-size: 12.5px; word-break: break-all; display: block; }
+.ufmail-timeline { list-style: none; margin: 0; padding: 0; }
+.ufmail-timeline li { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--ufmail-line); font-size: 13px; }
+.ufmail-timeline li:last-child { border-bottom: 0; }
+.ufmail-timeline time { flex: none; width: 118px; color: var(--ufmail-muted); font-size: 12px; }
+.ufmail-iframe { width: 100%; height: 560px; border: 1px solid var(--ufmail-line); border-radius: 12px; background: #fff; }
+.ufmail-modal { position: fixed; inset: 0; z-index: 100000; background: rgba(10, 17, 40, 0.6); display: none; align-items: center; justify-content: center; padding: 24px; }
+.ufmail-modal.is-open { display: flex; }
+.ufmail-modal__box { background: #fff; border-radius: 16px; width: min(760px, 100%); max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; }
+.ufmail-modal__head { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid var(--ufmail-line); font-weight: 800; }
+.ufmail-modal__body { padding: 16px 20px; overflow: auto; }
+.ufmail-rules .rule { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; padding: 10px; background: #f8fafc; border: 1px solid var(--ufmail-line); border-radius: 10px; }
+.ufmail-rules select, .ufmail-rules input[type="text"], .ufmail-rules input[type="number"], .ufmail-rules input[type="date"] { min-height: 36px; border-radius: 8px; border: 1px solid #cdd5e3; padding: 0 10px; background: #fff; }
+.ufmail-rules .rule__x { margin-left: auto; }
+.ufmail-reach { display: flex; align-items: baseline; gap: 10px; padding: 14px 16px; border-radius: 12px; background: #fff7ed; border: 1px solid #fed7aa; margin-top: 8px; }
+.ufmail-reach strong { font-size: 28px; color: #9a3412; font-variant-numeric: tabular-nums; }
+.ufmail-step { border: 1px solid var(--ufmail-line); border-radius: 12px; padding: 16px; margin-bottom: 14px; background: #fcfdff; }
+.ufmail-step__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; font-weight: 800; }
+.ufmail-hide { display: none !important; }
+
+/* ------------------------------------------------------- responsive */
+@media (max-width: 1100px) {
+	.ufmail-grid--2, .ufmail-grid--main, .ufmail-grid--side { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 782px) {
+	.ufmail-wrap-in { padding: 16px 14px 0; }
+	.ufmail-head__top { padding: 18px 16px 12px; }
+	.ufmail-tabs { padding: 0 8px; }
+	.ufmail-table { display: block; overflow-x: auto; }
+}
+
+.ufmail-steps-list { margin: 0 0 14px; padding-left: 20px; line-height: 1.55; }
+.ufmail-steps-list li { margin-bottom: 10px; }
+.ufmail-steps-list .ufmail-code { display: block; margin: 8px 0; }
+
+/* ------------------------------------------------------------ footer */
+.ufmail-foot { margin: 28px 0 0; padding: 14px 0 0; border-top: 1px solid var(--ufmail-line); color: var(--ufmail-muted); font-size: 12.5px; text-align: center; }
+.ufmail-foot a { color: var(--ufmail-brand-d); font-weight: 700; text-decoration: none; }
+.ufmail-foot a:hover { text-decoration: underline; }
+
+/* ------------------------------------------------------ the "More" tab */
+.ufmail-tabs a.is-more { margin-left: auto; align-self: center; margin-bottom: 6px; padding: 7px 16px; border-radius: 999px; border-bottom: 0; background: linear-gradient(135deg, var(--ufmail-brand), var(--ufmail-brand-d)); color: #fff; box-shadow: 0 4px 14px rgba(255, 107, 26, 0.4); }
+.ufmail-tabs a.is-more::before { content: "✦"; margin-right: 7px; font-size: 12px; }
+.ufmail-tabs a.is-more:hover { color: #fff; background: linear-gradient(135deg, #ff7d36, var(--ufmail-brand)); box-shadow: 0 6px 18px rgba(255, 107, 26, 0.55); }
+.ufmail-tabs a.is-more.is-active { background: #fff; color: var(--ufmail-brand-d); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25); }
+
+/* Notices from other plugins do not belong in the branded header (WordPress moves late ones there). Ours stay. */
+.ufmail-head .notice:not(.ufmail-own-notice), .ufmail-head div.updated, .ufmail-head div.error, .ufmail-head .update-nag { display: none !important; }
+.ufmail-head .ufmail-own-notice { margin: 12px 0 0; }
+
+/* Sending connections: the provider picker. */
+.ufmail-tiles-head { margin: 18px 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ufmail-muted, #64748b); }
+.ufmail-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.ufmail-tile { display: flex; align-items: center; gap: 10px; padding: 14px; background: #fff; border: 1px solid var(--ufmail-line, #e2e8f0); border-radius: 12px; text-decoration: none; color: inherit; font-weight: 600; }
+.ufmail-tile:hover, .ufmail-tile:focus-visible { border-color: var(--ufmail-brand, #ff6b1a); box-shadow: 0 0 0 3px rgba(255, 107, 26, 0.15); outline: none; }
+.ufmail-tile__mark { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 9px; background: #eef2ff; color: #3730a3; font-weight: 800; flex: none; }
+.ufmail-tile__name { line-height: 1.25; }

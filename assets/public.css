@@ -1,0 +1,24 @@
+/* UfirstMail: subscription form. Colours follow the brand colour set in Settings. */
+.ufmail-wrap { --ufmail-brand: #ff6b1a; max-width: 560px; }
+.ufmail-form { margin: 0; }
+.ufmail-form .screen-reader-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ufmail-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.ufmail-intro { margin: 0 0 12px; }
+.ufmail-fields { display: flex; flex-direction: column; gap: 10px; }
+.ufmail-field input { width: 100%; box-sizing: border-box; padding: 13px 15px; border: 1px solid #cbd5e1; border-radius: 10px; font: inherit; background: #fff; color: #0f172a; }
+.ufmail-field input:focus { outline: 0; border-color: var(--ufmail-brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ufmail-brand) 25%, transparent); }
+.ufmail-btn { margin-top: 12px; width: 100%; padding: 13px 22px; border: 0; border-radius: 10px; background: var(--ufmail-brand); color: #fff; font: inherit; font-weight: 700; cursor: pointer; transition: filter 0.15s, transform 0.15s; }
+.ufmail-btn:hover { filter: brightness(0.95); transform: translateY(-1px); }
+.ufmail-btn[disabled] { opacity: 0.6; cursor: wait; transform: none; }
+.ufmail-lists { border: 0; margin: 12px 0 0; padding: 0; }
+.ufmail-check { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0 0; font-size: 0.92em; }
+.ufmail-check input { margin-top: 4px; }
+.ufmail-msg { min-height: 0; }
+.ufmail-msg span { display: block; margin: 0 0 12px; padding: 11px 14px; border-radius: 10px; font-weight: 600; }
+.ufmail-msg .is-ok { background: #e1f6e8; color: #14532d; }
+.ufmail-msg .is-err { background: #fde8e8; color: #991b1b; }
+.ufmail-form--inline .ufmail-fields { flex-direction: row; flex-wrap: wrap; }
+.ufmail-form--inline .ufmail-field { flex: 1 1 160px; }
+.ufmail-form--inline .ufmail-field--email { flex: 2 1 220px; }
+.ufmail-form--inline .ufmail-btn { width: auto; }
+.ufmail-done .ufmail-fields, .ufmail-done .ufmail-btn, .ufmail-done .ufmail-lists, .ufmail-done .ufmail-consent, .ufmail-done .ufmail-intro { display: none; }
