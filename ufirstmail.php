@@ -1,8 +1,9 @@
 <?php
 /**
  * Plugin Name:       UfirstMail - Email Marketing, Newsletters & Automation
+ * Plugin URI:        https://ufirstmail.ufirstdev.com/
  * Description:       Email marketing inside WordPress: SMTP or Amazon SES delivery, subscribers, lists, segments, signup forms, campaigns, sequences and tracking reports.
- * Version:           1.5.0
+ * Version:           1.6.0
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            UfirstDEV Technologies
@@ -18,12 +19,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'UFMAIL_VERSION', '1.5.0' );
+define( 'UFMAIL_VERSION', '1.6.0' );
 define( 'UFMAIL_FILE', __FILE__ );
 define( 'UFMAIL_DIR', plugin_dir_path( __FILE__ ) );
 define( 'UFMAIL_URL', plugin_dir_url( __FILE__ ) );
 
-foreach ( array( 'util', 'install', 'settings', 'providers', 'connections', 'smtp', 'lists', 'contacts', 'segments', 'templates', 'merge', 'campaigns', 'tracking', 'sender', 'forms', 'automations', 'reports', 'integrations', 'privacy', 'ses', 'api', 'ui', 'admin' ) as $ufmail_part ) {
+foreach ( array( 'util', 'install', 'settings', 'providers', 'connections', 'import-smtp', 'smtp', 'lists', 'contacts', 'segments', 'templates', 'merge', 'campaigns', 'tracking', 'sender', 'forms', 'automations', 'reports', 'integrations', 'privacy', 'ses', 'api', 'ui', 'family', 'admin' ) as $ufmail_part ) {
 	require_once UFMAIL_DIR . 'includes/class-ufmail-' . $ufmail_part . '.php';
 }
 unset( $ufmail_part );

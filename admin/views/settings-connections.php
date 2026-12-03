@@ -118,6 +118,50 @@ $default = Ufmail_Connections::default_id();
 		<?php endif; ?>
 	</section>
 
+	<?php
+	$imports = Ufmail_Import_SMTP::found();
+	$skipped = Ufmail_Import_SMTP::skipped();
+	if ( $imports || $skipped ) :
+		$my_from = (string) Ufmail_Settings::get( 'from_email' );
+		?>
+	<section class="ufmail-card" style="max-width:760px;" id="ufmail-import-smtp">
+		<header class="ufmail-card__head"><h2><?php esc_html_e( 'Import from another plugin', 'ufirstmail' ); ?></h2></header>
+		<p class="ufmail-muted" style="margin-top:0;"><?php esc_html_e( 'These sending settings are saved by another SMTP plugin on this site. Importing copies them into a new connection here. The other plugin\'s settings are not changed.', 'ufirstmail' ); ?></p>
+		<?php foreach ( $imports as $ikey => $imp ) : ?>
+			<?php
+			$iprov = $providers[ $imp['provider'] ];
+			$added = Ufmail_Import_SMTP::already_added( $imp );
+			?>
+			<div style="border-top:1px solid var(--ufmail-line, #e5e7eb);padding:14px 0;">
+				<?php echo wp_kses( Ufmail_UI::form_open( 'conn_import' ), Ufmail_UI::allowed_html() ); ?>
+					<input type="hidden" name="key" value="<?php echo esc_attr( $ikey ); ?>">
+					<p style="margin:0 0 6px;"><strong><?php echo esc_html( $imp['label'] ); ?></strong>
+						<span class="ufmail-muted"><?php echo esc_html( /* translators: %s: a plugin name such as "WP Mail SMTP". */ sprintf( __( 'from %s', 'ufirstmail' ), $imp['source'] ) ); ?></span>
+						<?php echo wp_kses( $added ? Ufmail_UI::pill( __( 'Already added', 'ufirstmail' ), 'muted' ) : '', Ufmail_UI::allowed_html() ); ?>
+						<?php if ( '' !== $imp['summary'] ) : ?><br><span class="ufmail-muted"><?php echo esc_html( $imp['summary'] ); ?></span><?php endif; ?>
+					</p>
+					<?php foreach ( $iprov['fields'] as $f ) : ?>
+						<?php if ( in_array( $f['key'], $imp['missing'], true ) ) : ?>
+							<label class="ufmail-field"><span class="l"><?php echo esc_html( $f['label'] ); ?></span>
+								<input type="password" name="secret[<?php echo esc_attr( $f['key'] ); ?>]" value="" autocomplete="new-password">
+								<small><?php echo esc_html( ! empty( $imp['note'] ) ? $imp['note'] : /* translators: %s: a plugin name such as "WP Mail SMTP". */ sprintf( __( 'UfirstMail could not read this from %s. Type it here.', 'ufirstmail' ), $imp['source'] ) ); ?></small>
+							</label>
+						<?php endif; ?>
+					<?php endforeach; ?>
+					<?php if ( is_email( $imp['from_email'] ) && strtolower( $imp['from_email'] ) !== strtolower( $my_from ) ) : ?>
+						<label style="display:flex;gap:8px;align-items:center;margin:0 0 10px;"><input type="checkbox" name="use_from" value="1">
+							<?php echo esc_html( /* translators: %s: a sender such as "Shop <hello@example.com>". */ sprintf( __( 'Also send from %s', 'ufirstmail' ), trim( $imp['from_name'] . ' <' . $imp['from_email'] . '>' ) ) ); ?></label>
+					<?php endif; ?>
+					<button class="ufmail-btn ufmail-btn--small<?php echo $added ? '' : ' ufmail-btn--primary'; ?>"><?php echo esc_html( $added ? __( 'Import again', 'ufirstmail' ) : __( 'Import', 'ufirstmail' ) ); ?></button>
+				</form>
+			</div>
+		<?php endforeach; ?>
+		<?php foreach ( $skipped as $skip ) : ?>
+			<p class="ufmail-muted" style="border-top:1px solid var(--ufmail-line, #e5e7eb);padding-top:12px;margin:0 0 4px;"><strong><?php echo esc_html( $skip['source'] ); ?>:</strong> <?php echo esc_html( $skip['reason'] ); ?></p>
+		<?php endforeach; ?>
+	</section>
+	<?php endif; ?>
+
 	<?php if ( count( $conns ) > 1 ) : ?>
 	<section class="ufmail-card" style="max-width:760px;">
 		<header class="ufmail-card__head"><h2><?php esc_html_e( 'If the default connection fails', 'ufirstmail' ); ?></h2></header>

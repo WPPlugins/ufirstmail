@@ -98,6 +98,14 @@ if ( $locked ) {
 
 <section class="ufmail-card">
 	<header class="ufmail-card__head"><h2><?php esc_html_e( '3. The email', 'ufirstmail' ); ?></h2></header>
+	<?php
+	/**
+	 * Add-ons add tools above the email editor here (inside the campaign form, so use links, not forms).
+	 *
+	 * @param object|null $c The campaign, or null for a new one.
+	 */
+	do_action( 'ufmail_campaign_editor_content_tools', $c );
+	?>
 	<div class="ufmail-row">
 		<label class="ufmail-field"><span class="l"><?php esc_html_e( 'Layout', 'ufirstmail' ); ?></span>
 			<?php echo wp_kses( Ufmail_UI::select( 'c[template]', Ufmail_Templates::choices(), $v( 'template', 'builtin:newsletter' ), 'id="ufmail-template"' ), Ufmail_UI::allowed_html() ); ?>

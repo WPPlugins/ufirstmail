@@ -89,7 +89,7 @@ Ufmail_UI::header(
 		<?php foreach ( $res['rows'] as $c ) : ?>
 			<tr>
 				<td class="check"><input type="checkbox" name="ids[]" value="<?php echo (int) $c->id; ?>" aria-label="Select <?php echo esc_attr( $c->email ); ?>"></td>
-				<td><a class="t" href="<?php echo esc_url( Ufmail_UI::url( 'ufmail-contacts', array( 'view' => 'edit', 'id' => $c->id ) ) ); ?>"><?php echo esc_html( $c->email ); ?></a><span class="sub"><?php echo esc_html( Ufmail_Contacts::full_name( $c ) ?: '—' ); ?><?php echo $c->source ? ' · ' . esc_html( /* translators: %s: where the person signed up. */ sprintf( __( 'via %s', 'ufirstmail' ), $c->source ) ) : ''; ?></span></td>
+				<td><a class="t" href="<?php echo esc_url( Ufmail_UI::url( 'ufmail-contacts', array( 'view' => 'edit', 'id' => $c->id ) ) ); ?>"><?php echo esc_html( $c->email ); ?></a><span class="sub"><?php echo esc_html( Ufmail_Contacts::full_name( $c ) ?: '-' ); ?><?php echo $c->source ? ' · ' . esc_html( /* translators: %s: where the person signed up. */ sprintf( __( 'via %s', 'ufirstmail' ), Ufmail_Util::source_label( $c->source ) ) ) : ''; ?></span></td>
 				<td><?php echo wp_kses( Ufmail_UI::status_pill( $c->status ), Ufmail_UI::allowed_html() ); ?></td>
 				<td>
 					<?php foreach ( (array) ( $mem[ (int) $c->id ] ?? array() ) as $m ) : ?><?php echo wp_kses( Ufmail_UI::pill( $m->name . ( 'subscribed' === $m->status ? '' : ' (' . $m->status . ')' ), 'subscribed' === $m->status ? 'list' : 'muted' ), Ufmail_UI::allowed_html() ); ?><?php endforeach; ?>

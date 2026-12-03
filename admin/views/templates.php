@@ -37,13 +37,19 @@ else :
 	?>
 	<div class="ufmail-alert"><span><?php esc_html_e( 'Your brand colour, logo, company name and address come from', 'ufirstmail' ); ?> <a href="<?php echo esc_url( Ufmail_UI::url( 'ufmail-settings', array( 'tab' => 'general' ) ) ); ?>"><?php esc_html_e( 'Settings', 'ufirstmail' ); ?></a> <?php esc_html_e( 'and are used in every layout.', 'ufirstmail' ); ?></span></div>
 	<div class="ufmail-grid ufmail-grid--2">
-	<?php foreach ( Ufmail_Templates::builtins() as $key => $label ) : ?>
+	<?php foreach ( Ufmail_Templates::core() as $key => $label ) : ?>
 		<section class="ufmail-card ufmail-card--flush">
 			<header class="ufmail-card__head"><h2><?php echo esc_html( $label ); ?></h2><?php echo wp_kses( Ufmail_UI::pill( __( 'Built in', 'ufirstmail' ), 'info' ), Ufmail_UI::allowed_html() ); ?></header>
 			<iframe class="ufmail-iframe" style="height:340px;border:0;border-radius:0;" sandbox="" title="<?php echo esc_attr( $label ); ?>" srcdoc="<?php echo esc_attr( Ufmail_Merge::replace( Ufmail_Templates::render( $key, '<h1>' . esc_html__( 'Your headline', 'ufirstmail' ) . '</h1><p>' . esc_html__( 'This is how the text of your email looks in this layout, with a', 'ufirstmail' ) . ' <a href="#">' . esc_html__( 'link', 'ufirstmail' ) . '</a> ' . esc_html__( 'and everything else.', 'ufirstmail' ) . '</p><p><a class="ufmail-btn" href="#" style="display:inline-block;background:' . esc_attr( $s['brand_color'] ) . ';color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:700;">A button</a></p>', __( 'Preview text', 'ufirstmail' ) ), array( 'subject' => __( 'Preview', 'ufirstmail' ), 'unsubscribe_url' => '#', 'preferences_url' => '#', 'view_in_browser_url' => '#' ), true ) ); ?>"></iframe>
 		</section>
 	<?php endforeach; ?>
 	</div>
+	<?php
+	/**
+	 * Add-ons show their own layouts (or starter emails) on the Layouts screen here, below the built-in ones.
+	 */
+	do_action( 'ufmail_layouts_screen' );
+	?>
 	<?php $custom = Ufmail_Templates::custom_all(); if ( $custom ) : ?>
 	<section class="ufmail-card ufmail-card--flush">
 		<header class="ufmail-card__head"><h2><?php esc_html_e( 'Your layouts', 'ufirstmail' ); ?></h2></header>

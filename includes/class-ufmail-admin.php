@@ -21,8 +21,8 @@ class Ufmail_Admin {
 		'settings_save', 'contact_save', 'contact_bulk', 'contact_action', 'contacts_export', 'import_upload', 'import_run', 'import_users',
 		'list_save', 'list_delete', 'tag_save', 'tag_delete', 'segment_save', 'segment_delete',
 		'campaign_save', 'campaign_action', 'form_save', 'form_delete', 'automation_save', 'automation_action', 'sequence_enroll', 'sequence_run',
-		'template_save', 'template_delete', 'logs_clear', 'dismiss_notice', 'api_key_create', 'api_key_delete', 'promo',
-		'conn_save', 'conn_delete', 'conn_default', 'conn_fallback', 'conn_test',
+		'template_save', 'template_delete', 'logs_clear', 'dismiss_notice', 'api_key_create', 'api_key_delete', 'promo', 'tip_close',
+		'conn_save', 'conn_delete', 'conn_default', 'conn_fallback', 'conn_test', 'conn_import',
 	);
 
 	const AJAX = array( 'run_batch', 'audience_count', 'preview', 'send_test', 'step_test', 'smtp_test', 'smtp_send_test' );
@@ -35,6 +35,7 @@ class Ufmail_Admin {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'menu_style' ) );
+		add_action( 'admin_enqueue_scripts', array( 'Ufmail_Family', 'assets' ) );
 		add_filter( 'admin_body_class', array( __CLASS__, 'body_class' ) );
 		foreach ( self::ACTIONS as $action ) {
 			add_action( 'admin_post_ufmail_' . $action, array( __CLASS__, 'handle_' . $action ) );
@@ -309,6 +310,17 @@ class Ufmail_Admin {
 
 	public static function page_gopro() {
 		self::view( 'go-pro' );
+	}
+
+	public static function page_plugins() {
+		self::view( 'other-plugins' );
+	}
+
+	/** "Do not show again" on a tip about another UfirstDEV plugin, for this user only. */
+	public static function handle_tip_close() {
+		self::guard( 'tip_close' );
+		Ufmail_Family::close_tip( sanitize_key( self::post( 'tip' ) ) );
+		self::go( 'ufmail-forms', array(), __( 'Okay. That tip will not be shown again.', 'ufirstmail' ) );
 	}
 
 	/** "Not now" (hide the Pro hint for 60 days) or "Don't show again", for this user only. */
@@ -990,6 +1002,23 @@ class Ufmail_Admin {
 			self::go( 'ufmail-settings', array_filter( array( 'tab' => 'smtp', 'conn' => '' !== $id ? $id : 'new', 'provider' => sanitize_key( (string) self::post( 'provider' ) ) ) ), '', $res->get_error_message() );
 		}
 		self::go( 'ufmail-settings', array( 'tab' => 'smtp' ), __( 'Connection saved. Use "Send test email" to check it works.', 'ufirstmail' ) );
+	}
+
+	/** Copy one sending setup from another SMTP plugin into a new connection. The other plugin is left untouched. */
+	public static function handle_conn_import() {
+		self::guard( 'conn_import' );
+		$key  = sanitize_key( (string) self::post( 'key' ) );
+		$item = Ufmail_Import_SMTP::found()[ $key ] ?? null;
+		$res  = Ufmail_Import_SMTP::import( $key, self::post_secrets( 'secret' ), '1' === self::post( 'use_from' ) );
+		if ( is_wp_error( $res ) ) {
+			self::go( 'ufmail-settings', array( 'tab' => 'smtp' ), '', $res->get_error_message() );
+		}
+		$done = __( 'Settings imported. Send a test email to check the connection works.', 'ufirstmail' );
+		if ( $item && $item['active'] ) {
+			/* translators: %s: a plugin name such as "WP Mail SMTP". */
+			$done .= ' ' . sprintf( __( 'Once it does, deactivate %s so only one plugin handles your email.', 'ufirstmail' ), $item['source'] );
+		}
+		self::go( 'ufmail-settings', array( 'tab' => 'smtp' ), $done );
 	}
 
 	public static function handle_conn_delete() {

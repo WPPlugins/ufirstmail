@@ -96,6 +96,9 @@ class Ufmail_UI {
 			'ufmail-logs'        => __( 'Email log', 'ufirstmail' ),
 			'ufmail-settings'    => __( 'Settings', 'ufirstmail' ),
 		);
+		if ( Ufmail_Family::enabled() ) {
+			$tabs['ufmail-plugins'] = __( 'Other plugins', 'ufirstmail' ); // A static list of plugins by the same team.
+		}
 		if ( ! Ufmail_Util::pro_installed() ) {
 			$tabs['ufmail-gopro'] = __( 'More', 'ufirstmail' ); // A plain information page, not a locked feature.
 		}
@@ -106,8 +109,8 @@ class Ufmail_UI {
 		 * @param array $tabs Slug => label.
 		 */
 		$tabs = (array) apply_filters( 'ufmail_admin_tabs', $tabs );
-		// The Pro tab (or the page about Pro) always comes last, after anything an add-on adds.
-		foreach ( array( 'ufmail-gopro', 'ufmail-pro' ) as $last ) {
+		// Other plugins, then the Pro tab (or the page about Pro), always come last, after anything an add-on adds.
+		foreach ( array( 'ufmail-plugins', 'ufmail-gopro', 'ufmail-pro' ) as $last ) {
 			if ( isset( $tabs[ $last ] ) ) {
 				$label = $tabs[ $last ];
 				unset( $tabs[ $last ] );
@@ -174,6 +177,9 @@ class Ufmail_UI {
 	public static function header( $title, $sub = '', $actions = '' ) {
 		$current = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : 'ufmail'; // phpcs:ignore WordPress.Security.NonceVerification
 		$notice  = get_option( 'ufmail_notice' );
+		// WordPress moves admin notices to just after .wp-header-end. Placing it before the branded header keeps
+		// notices from any plugin above UfirstMail's header instead of inside the page. Nothing is hidden.
+		echo '<hr class="wp-header-end">';
 		echo wp_kses( '<header class="ufmail-head"><div class="ufmail-head__top"><div class="ufmail-head__brand">' . self::logo() . '<div><span class="ufmail-eyebrow">UfirstMail</span><h1>' . esc_html( $title ) . '</h1>' . ( $sub ? '<p>' . esc_html( $sub ) . '</p>' : '' ) . '</div></div>', self::allowed_html() );
 		echo '<div class="ufmail-head__actions">' . wp_kses( $actions, self::allowed_html() ) . '</div></div>';
 		echo '<nav class="ufmail-tabs" aria-label="' . esc_attr__( 'UfirstMail sections', 'ufirstmail' ) . '">';
@@ -183,7 +189,7 @@ class Ufmail_UI {
 			echo '<a href="' . esc_url( self::url( $slug ) ) . '" class="' . esc_attr( trim( ( $active ? 'is-active ' : '' ) . ( $more ? 'is-more' : '' ) ) ) . '"' . ( $active ? ' aria-current="page"' : '' ) . '>' . esc_html( $label ) . '</a>';
 		}
 		echo '</nav></header>';
-		echo '<div class="ufmail-wrap-in"><hr class="wp-header-end">';
+		echo '<div class="ufmail-wrap-in">';
 		if ( ! empty( $notice['text'] ) ) {
 			echo '<div class="ufmail-alert ufmail-alert--' . esc_attr( $notice['type'] ?? 'info' ) . '"><span>' . esc_html( $notice['text'] ) . '</span><a class="ufmail-alert__x" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=ufmail_dismiss_notice' ), 'ufmail_dismiss_notice' ) ) . '">' . esc_html__( 'Dismiss', 'ufirstmail' ) . '</a></div>';
 		}

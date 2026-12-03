@@ -17,14 +17,36 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Ufmail_Templates {
 
-	/** Built-in layouts: key => label. */
-	public static function builtins() {
+	/** The four layouts UfirstMail ships: key => label. */
+	public static function core() {
 		return array(
 			'builtin:newsletter'   => __( 'Newsletter (card on grey)', 'ufirstmail' ),
 			'builtin:minimal'      => __( 'Plain (looks like a personal email)', 'ufirstmail' ),
 			'builtin:announcement' => __( 'Announcement (colour banner)', 'ufirstmail' ),
 			'builtin:dark'         => __( 'Dark', 'ufirstmail' ),
 		);
+	}
+
+	/**
+	 * Built-in layouts: UfirstMail's own, then any an add-on registers. key => label.
+	 *
+	 * Add-ons register layouts with the ufmail_layouts filter and give their HTML with ufmail_layout_shell. Their keys
+	 * use their own prefix (for example "pro:retail"); keys starting with "builtin:" or "db:" are ignored.
+	 */
+	public static function builtins() {
+		$out = self::core();
+		/**
+		 * Layouts added by an add-on: key => label.
+		 *
+		 * @param array $layouts Empty by default.
+		 */
+		foreach ( (array) apply_filters( 'ufmail_layouts', array() ) as $key => $label ) {
+			$key = (string) $key;
+			if ( preg_match( '/^[a-z0-9_-]+:[a-z0-9_-]+$/', $key ) && 0 !== strpos( $key, 'builtin:' ) && 0 !== strpos( $key, 'db:' ) ) {
+				$out[ $key ] = sanitize_text_field( (string) $label );
+			}
+		}
+		return $out;
 	}
 
 	/** Every layout choice: key => label (built-ins, then saved ones). */
@@ -131,6 +153,20 @@ class Ufmail_Templates {
 				return self::sanitize_html( (string) $t->html ); // Also cleans layouts saved before scripts were refused.
 			}
 			$key = 'builtin:newsletter';
+		}
+		if ( ! isset( self::core()[ $key ] ) && isset( self::builtins()[ $key ] ) ) {
+			/**
+			 * The HTML of a layout an add-on registered with ufmail_layouts. It must contain {{content}} and may use the
+			 * same placeholders as the built-in layouts. It comes from plugin code, like the built-in layouts, so it is
+			 * used as given; a layout without {{content}} falls back to the Newsletter layout.
+			 *
+			 * @param string $html Empty by default.
+			 * @param string $key  The layout key.
+			 */
+			$html = (string) apply_filters( 'ufmail_layout_shell', '', $key );
+			if ( false !== strpos( $html, '{{content}}' ) ) {
+				return $html;
+			}
 		}
 		switch ( $key ) {
 			case 'builtin:minimal':

@@ -147,7 +147,7 @@ class Ufmail_Connections {
 	/**
 	 * Save a connection (a new one when $id is empty).
 	 *
-	 * @param array  $in { provider, name, fields: key => value }. A blank secret keeps the saved one.
+	 * @param array  $in { provider, name, fields: key => value }, already unslashed. A blank secret keeps the saved one.
 	 * @param string $id Existing id, or ''.
 	 * @return string|WP_Error The id.
 	 */
@@ -164,7 +164,7 @@ class Ufmail_Connections {
 		$cfg  = array();
 		foreach ( $p['fields'] as $f ) {
 			$k   = $f['key'];
-			$new = isset( $in['fields'][ $k ] ) ? trim( (string) wp_unslash( $in['fields'][ $k ] ) ) : null;
+			$new = isset( $in['fields'][ $k ] ) ? trim( (string) $in['fields'][ $k ] ) : null; // Already unslashed by the caller: a second wp_unslash() would strip backslashes from passwords.
 			if ( $f['secret'] ) {
 				if ( null !== $new && '' !== $new ) {
 					$cfg[ $k ] = Ufmail_Settings::encrypt( $new );

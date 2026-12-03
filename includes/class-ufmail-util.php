@@ -16,9 +16,26 @@ class Ufmail_Util {
 		return (bool) apply_filters( 'ufmail_pro_installed', false );
 	}
 
+	/**
+	 * A readable name for where a contact came from, for display only. The stored value never changes.
+	 *
+	 * @param string $source The contact's source, such as "acquisitionsuite" or "form:3".
+	 */
+	public static function source_label( $source ) {
+		$known = array( 'acquisitionsuite' => 'AcquisitionSuite' );
+		$label = isset( $known[ $source ] ) ? $known[ $source ] : $source;
+		/**
+		 * The name shown for a contact source.
+		 *
+		 * @param string $label  Shown name.
+		 * @param string $source Stored source.
+		 */
+		return (string) apply_filters( 'ufmail_source_label', $label, $source );
+	}
+
 	/** The web page about UfirstMail Pro. Change it with the ufmail_pro_url filter. */
 	public static function pro_url() {
-		return (string) apply_filters( 'ufmail_pro_url', 'https://ufirstdev.com/' );
+		return (string) apply_filters( 'ufmail_pro_url', 'https://ufirstmail.ufirstdev.com/pricing/' );
 	}
 
 	/** True when an add-on says it is active. Use it for wording only, never to change what UfirstMail itself does. */

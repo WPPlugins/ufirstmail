@@ -73,6 +73,7 @@
 .ufmail-lede { margin: 0 0 18px; color: var(--ufmail-muted); font-size: 13.5px; max-width: 80ch; }
 .ufmail-grid { display: grid; gap: 18px; }
 .ufmail-grid--2 { grid-template-columns: 1fr 1fr; }
+.ufmail-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
 .ufmail-grid--main { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); align-items: start; }
 .ufmail-grid--side { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
 .ufmail-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; margin-bottom: 18px; }
@@ -193,7 +194,7 @@ a.ufmail-tile:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(
 
 /* ------------------------------------------------------- responsive */
 @media (max-width: 1100px) {
-	.ufmail-grid--2, .ufmail-grid--main, .ufmail-grid--side { grid-template-columns: minmax(0, 1fr); }
+	.ufmail-grid--2, .ufmail-grid--3, .ufmail-grid--main, .ufmail-grid--side { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 782px) {
 	.ufmail-wrap-in { padding: 16px 14px 0; }
@@ -205,6 +206,21 @@ a.ufmail-tile:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(
 .ufmail-steps-list { margin: 0 0 14px; padding-left: 20px; line-height: 1.55; }
 .ufmail-steps-list li { margin-bottom: 10px; }
 .ufmail-steps-list .ufmail-code { display: block; margin: 8px 0; }
+
+/* ------------------------------------------------- other plugins */
+.ufmail-family { margin-bottom: 18px; }
+.ufmail-family__item { display: flex; flex-direction: column; margin-bottom: 0; }
+.ufmail-family__head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; }
+.ufmail-family__head h2 { margin: 0 0 2px; font-size: 16px; }
+.ufmail-family__head p { margin: 0; font-size: 13px; }
+.ufmail-family__mark { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; background: #334155; color: #fff; font-weight: 800; font-size: 18px; }
+.ufmail-family__mark--acquisitionsuite { background: #c2410c; }
+.ufmail-family__mark--synapost { background: #4338ca; }
+.ufmail-family__mark--onepage-sale { background: #0f766e; }
+.ufmail-family__works { padding: 8px 12px; border-radius: 8px; background: #f1f5f9; font-size: 13px; }
+.ufmail-family__meta { margin: auto 0 10px; }
+.ufmail-family__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ufmail-alert--tip { background: #f1f5f9; color: #1e293b; font-weight: 500; }
 
 /* ------------------------------------------------------------ footer */
 .ufmail-foot { margin: 28px 0 0; padding: 14px 0 0; border-top: 1px solid var(--ufmail-line); color: var(--ufmail-muted); font-size: 12.5px; text-align: center; }
@@ -220,6 +236,9 @@ a.ufmail-tile:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(
 /* Notices from other plugins do not belong in the branded header (WordPress moves late ones there). Ours stay. */
 .ufmail-head .notice:not(.ufmail-own-notice), .ufmail-head div.updated, .ufmail-head div.error, .ufmail-head .update-nag { display: none !important; }
 .ufmail-head .ufmail-own-notice { margin: 12px 0 0; }
+/* Notices WordPress places above the branded header (after .wp-header-end): give them room from the screen edges. */
+.ufmail-wrap > .notice, .ufmail-wrap > div.updated, .ufmail-wrap > div.error { margin: 12px 20px 12px 20px; }
+.ufmail-wrap > .notice:last-of-type, .ufmail-wrap > div.updated:last-of-type, .ufmail-wrap > div.error:last-of-type { margin-bottom: 16px; }
 
 /* Sending connections: the provider picker. */
 .ufmail-tiles-head { margin: 18px 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ufmail-muted, #64748b); }

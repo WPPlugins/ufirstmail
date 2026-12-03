@@ -88,6 +88,7 @@ if ( '' !== $edit ) :
 	<?php
 else :
 	Ufmail_UI::header( __( 'Forms', 'ufirstmail' ), __( 'Signup forms you can put anywhere on your site.', 'ufirstmail' ), '<a class="ufmail-btn ufmail-btn--primary" href="' . esc_url( Ufmail_UI::url( 'ufmail-forms', array( 'edit' => 'new' ) ) ) . '">' . esc_html__( 'New form', 'ufirstmail' ) . '</a>' );
+	Ufmail_Family::forms_tip();
 	?>
 	<section class="ufmail-card ufmail-card--flush">
 	<?php if ( $forms ) : ?>

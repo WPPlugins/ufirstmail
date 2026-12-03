@@ -26,7 +26,7 @@ foreach ( $meta as $k => $val ) {
 	}
 }
 
-Ufmail_UI::header( $c ? $c->email : __( 'Add a contact', 'ufirstmail' ), $c ? /* translators: %s: date. */ sprintf( __( 'Joined %s', 'ufirstmail' ), Ufmail_Util::local( $c->created_at, 'j M Y' ) ) . ( $c->source ? ' ' . /* translators: %s: where the person signed up. */ sprintf( __( 'via %s', 'ufirstmail' ), $c->source ) : '' ) : __( 'Add one person by hand.', 'ufirstmail' ), '<a class="ufmail-btn ufmail-btn--ghost" href="' . esc_url( Ufmail_UI::url( 'ufmail-contacts' ) ) . '">' . esc_html__( '← All contacts', 'ufirstmail' ) . '</a>' );
+Ufmail_UI::header( $c ? $c->email : __( 'Add a contact', 'ufirstmail' ), $c ? /* translators: %s: date. */ sprintf( __( 'Joined %s', 'ufirstmail' ), Ufmail_Util::local( $c->created_at, 'j M Y' ) ) . ( $c->source ? ' ' . /* translators: %s: where the person signed up. */ sprintf( __( 'via %s', 'ufirstmail' ), Ufmail_Util::source_label( $c->source ) ) : '' ) : __( 'Add one person by hand.', 'ufirstmail' ), '<a class="ufmail-btn ufmail-btn--ghost" href="' . esc_url( Ufmail_UI::url( 'ufmail-contacts' ) ) . '">' . esc_html__( '← All contacts', 'ufirstmail' ) . '</a>' );
 if ( $id && ! $c ) {
 	echo '<div class="ufmail-alert ufmail-alert--error">' . esc_html__( 'That contact no longer exists.', 'ufirstmail' ) . '</div>';
 	Ufmail_UI::footer();

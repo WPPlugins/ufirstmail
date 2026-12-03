@@ -15,6 +15,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 $ufmail_settings = get_option( 'ufmail_settings' );
 wp_clear_scheduled_hook( 'ufmail_process_queue' );
 delete_metadata( 'user', 0, 'ufmail_promo', '', true );
+delete_metadata( 'user', 0, 'ufmail_tips', '', true );
 if ( empty( $ufmail_settings['delete_on_uninstall'] ) ) {
 	return;
 }
